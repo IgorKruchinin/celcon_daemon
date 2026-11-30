@@ -11,6 +11,9 @@ public:
     static inline const std::string &gen_error_unauthorized();
     static inline const std::string &gen_error_forbidden();
     static inline const std::string &gen_get_files_response_success();
+    static inline const std::string &gen_add_files_response_success();
+    static inline const std::string &gen_change_files_response_success();
+    static inline const std::string &gen_delete_files_response_success();
 
 
 };
