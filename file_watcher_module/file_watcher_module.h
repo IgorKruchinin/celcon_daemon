@@ -5,7 +5,7 @@
 #include "../core/event_bus_worker.h"
 #include "../dto/task.h"
 #include "../dto/file_info.h"
-#include "../events/event.h
+#include "../events/event.h"
 
 #include <iostream>
 #include <string>
