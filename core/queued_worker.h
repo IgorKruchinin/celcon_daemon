@@ -2,14 +2,14 @@
 #include "task_queue.h"
 #include "../config/"
 
-class Queued_worker : public Base_worker {
+class Queued_worker : public Event_bus_worker {
 protected:
     size_t pool_size_;
     Task_queue task_queue_;
     std::vector<std::thread> worker_threads_;
 public:
-    Queued_worker(const std::string &worker_id, int pool_size, Config &config, Logger &logger)
-    : Base_worker(worker_id, config, logger), pool_size_(pool_size > 0 ? pool_size : 1) {}
+    Queued_worker(const std::string &worker_id, int pool_size, Config &config, Logger &logger, Event_bus &event_bus)
+    : Event_bus_worker(worker_id, config, logger, event_bus), pool_size_(pool_size > 0 ? pool_size : 1) {}
     virtual ~Queued_worker() {
         stop();
     }

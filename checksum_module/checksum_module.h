@@ -1,3 +1,4 @@
+// (C) 2026 Kruchinin Igor - Programming
 #pragma once
 
 #include <string>
@@ -7,7 +8,7 @@
 #include "../dto/task.h"
 #include "../dto/file_info.h"
 
-class Checksum_module : Event_bus_worker {
+class Checksum_module : Queued_worker {
 private:
 
     std::string hash_file_evp(const std::string& path, const EVP_MD* md) {
@@ -85,13 +86,13 @@ private:
         }
     }
 public:
-    Checksum_module(const std::string &worker_id, int pool_size, Config &config, Logger &logger, Event_bus event_bus)
-    : Event_bus_worker(worker_id, pool_size, config, logger, event_bus) {
+    Checksum_module(const std::string &worker_id, int pool_size, Config &config, Logger &logger, Event_bus &event_bus)
+    : Queued_worker(worker_id, pool_size, config, logger, event_bus) {
         init_events();
     }
     void init_events() {
         Event_bus_worker::subscribe_to_event("file.checking.add", [this](const Event &event) {
-            handle_add_file_event(const Event &event);
+            handle_add_file_event(event);
         });
     }
 };

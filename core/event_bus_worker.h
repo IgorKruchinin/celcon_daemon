@@ -2,7 +2,7 @@
 #include "queued_worker.h"
 #include "../event_bus/event_bus.h"
 
-class Event_bus_worker : public Queued_worker {
+class Event_bus_worker : public Base_worker {
 private:
     Event_bus &event_bus_;
 protected:
@@ -13,6 +13,6 @@ protected:
         event_bus_.publish(const Event &event);
     }
 public:
-    Event_bus_worker(const std::string &worker_id, int pool_size, Config &config, Logger &logger, Event_bus event_bus)
-    : Queued_worker(const std::string &worker_id, int pool_size, Config &config, Logger &logger), event_bus_(event_bus) {}
+    Event_bus_worker(const std::string &worker_id, int pool_size, Config &config, Logger &logger, Event_bus &event_bus)
+    : Base_worker(worker_id, config, logger), event_bus_(event_bus) {}
 };
